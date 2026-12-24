@@ -33,21 +33,21 @@ const navItems: NavItem[] = [
     icon: "🚚",
   },
   {
+    href: "/orders",
     label: "سفارش‌ها",
-    description: "ثبت و پیگیری سفارش‌های فروش",
+    description: "ثبت و پیگیری سفارش‌ها و شبیه‌ساز وب‌هوک",
     icon: "🧾",
-    upcoming: true,
+  },
+  {
+    href: "/finance",
+    label: "مالی و هزینه‌ها",
+    description: "سود، زیان، مطالبات و هزینه‌های فروشگاه",
+    icon: "💳",
   },
   {
     label: "داشبورد فروش",
     description: "نمای کلی فروش و روند رشد",
     icon: "📊",
-    upcoming: true,
-  },
-  {
-    label: "مالی و هزینه‌ها",
-    description: "سود، زیان و هزینه‌های فروشگاه",
-    icon: "💳",
     upcoming: true,
   },
   {

@@ -5,6 +5,7 @@ import {
   InvalidStateError,
   NotFoundError,
   PlanLimitError,
+  ValidationError,
 } from "@/lib/services/inventory";
 
 export function apiJson(data: unknown, status = 200): Response {
@@ -23,6 +24,27 @@ export async function readJsonBody(
   try {
     const data: unknown = await request.json();
     return { ok: true, data };
+  } catch {
+    return {
+      ok: false,
+      response: apiError("بدنه درخواست نامعتبر است.", 400),
+    };
+  }
+}
+
+export async function readOptionalJsonBody(
+  request: Request,
+): Promise<
+  { ok: true; data: unknown } | { ok: false; response: Response }
+> {
+  try {
+    const raw = await request.text();
+
+    if (!raw.trim()) {
+      return { ok: true, data: {} };
+    }
+
+    return { ok: true, data: JSON.parse(raw) as unknown };
   } catch {
     return {
       ok: false,
@@ -52,6 +74,10 @@ export function handleApiError(
 ): Response {
   if (error instanceof AuthError) {
     return apiError(error.message, error.status);
+  }
+
+  if (error instanceof ValidationError || error instanceof RangeError) {
+    return apiError(error.message, 400);
   }
 
   if (error instanceof NotFoundError) {

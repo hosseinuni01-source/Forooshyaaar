@@ -11,6 +11,16 @@ export class InsufficientStockError extends Error {
   }
 }
 
+export class ValidationError extends Error {
+  readonly status = 400;
+  readonly code = "VALIDATION_ERROR";
+
+  constructor(message = "اطلاعات وارد شده معتبر نیست.") {
+    super(message);
+    this.name = "ValidationError";
+  }
+}
+
 export class InvalidStateError extends Error {
   readonly status = 409;
   readonly code = "INVALID_STATE";

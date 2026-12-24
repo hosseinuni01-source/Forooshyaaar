@@ -2,7 +2,7 @@
 
 پلتفرم مدیریت یکپارچه فروش چندفروشگاهی (Modular Monolith) — Next.js App Router، TypeScript، Tailwind CSS، Prisma 7 و PostgreSQL.
 
-## قابلیت‌های فعلی (فاز ۰ تا ۲)
+## قابلیت‌های فعلی (فاز ۰ تا ۳)
 
 - اسکلت RTL فارسی با فونت Vazirmatn
 - اسکیمای چندمستأجری Prisma با `shopId` روی تمام مدل‌های کسب‌وکار
@@ -12,7 +12,11 @@
 - اسکریپت seed تکرارپذیر برای دو فروشگاه نمونه
 - هسته دامنه خالص (مالی، سفارش مجدد، میانگین موزون قیمت خرید، سهمیه پلن‌ها)
 - دفتر انبار اتمیک با جلوگیری از موجودی منفی و دریافت اتمیک سفارش خرید
-- پنل مدیریت فروشگاه با صفحات `/products`، `/customers` و `/suppliers`
+- پنل مدیریت فروشگاه با صفحات `/products`، `/customers`، `/suppliers`، `/orders` و `/finance`
+- موتور سفارش اتمیک چندقلمی با اسنپ‌شات قیمت فروش/بهای تمام‌شده، کسر اتمیک موجودی و لغو با بازگشت یک‌باره موجودی
+- سهمیه ماهانه سفارش در پلن رایگان و سود نامحدود در پلن حرفه‌ای
+- خلاصه مالی بر پایه COGS اسنپ‌شات‌شده، مدیریت هزینه‌ها، تفکیک دسته‌ها و مطالبات پرداخت‌نشده
+- آداپتور وب‌هوک با توکن `X-Webhook-Token` (فقط هش SHA-256 ذخیره می‌شود)، Idempotency رویدادها و همگام‌سازی موجودی
 
 ## راه‌اندازی
 
@@ -66,12 +70,20 @@
 - `GET/POST /api/suppliers`، `GET/PATCH/DELETE /api/suppliers/[id]` — مدیریت تأمین‌کنندگان
 - `GET/POST /api/purchase-orders`، `GET /api/purchase-orders/[id]` — سفارش‌های خرید
 - `POST /api/purchase-orders/[id]/receive`، `POST /api/purchase-orders/[id]/cancel` — دریافت/لغو سفارش خرید
+- `GET/POST /api/orders`، `GET/PATCH /api/orders/[id]`، `POST /api/orders/[id]/cancel` — موتور سفارش، سهمیه ماهانه و لغو با بازگشت موجودی
+- `GET /api/finance/summary` — خلاصه سود/زیان، COGS اسنپ‌شات‌شده، مطالبات و تفکیک هزینه‌ها
+- `GET/POST /api/expenses`، `PATCH/DELETE /api/expenses/[id]` — مدیریت هزینه‌ها
+- `GET /api/integrations/webhook/config`، `POST /api/integrations/webhook/rotate-token` — تنظیمات و چرخش توکن وب‌هوک
+- `POST /api/integrations/webhook`، `GET /api/integrations/inventory` — دریافت سفارش همگام‌شده و موجودی با احراز هویت توکن وب‌هوک
+- `GET /api/integrations/webhook/events`، `POST /api/integrations/webhook/simulate` — گزارش رویدادها و شبیه‌ساز وب‌هوک
 
 ### صفحات پنل فروشگاه
 
 - `/products` — محصولات، واریانت‌ها، ویژگی‌های پویا، اصلاح موجودی و گردش انبار
 - `/customers` — مشتریان و سابقه خرید
 - `/suppliers` — تأمین‌کنندگان و سفارش‌های خرید
+- `/orders` — ثبت و پیگیری سفارش‌ها، سهمیه ماهانه و شبیه‌ساز وب‌هوک
+- `/finance` — شاخص‌های سود و زیان، مطالبات، تفکیک و مدیریت هزینه‌ها
 
 ## اسکریپت‌ها
 
