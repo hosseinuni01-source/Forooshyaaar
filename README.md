@@ -2,7 +2,7 @@
 
 پلتفرم مدیریت یکپارچه فروش چندفروشگاهی (Modular Monolith) — Next.js App Router، TypeScript، Tailwind CSS، Prisma 7 و PostgreSQL.
 
-## قابلیت‌های فعلی (فاز ۰ و ۱)
+## قابلیت‌های فعلی (فاز ۰ تا ۲)
 
 - اسکلت RTL فارسی با فونت Vazirmatn
 - اسکیمای چندمستأجری Prisma با `shopId` روی تمام مدل‌های کسب‌وکار
@@ -10,6 +10,9 @@
 - مسیرهای ثبت‌نام، ورود، خروج و دریافت کاربر جاری
 - صفحات `/login` و `/register`
 - اسکریپت seed تکرارپذیر برای دو فروشگاه نمونه
+- هسته دامنه خالص (مالی، سفارش مجدد، میانگین موزون قیمت خرید، سهمیه پلن‌ها)
+- دفتر انبار اتمیک با جلوگیری از موجودی منفی و دریافت اتمیک سفارش خرید
+- پنل مدیریت فروشگاه با صفحات `/products`، `/customers` و `/suppliers`
 
 ## راه‌اندازی
 
@@ -55,6 +58,20 @@
 - `POST /api/auth/login` — ورود
 - `POST /api/auth/logout` — خروج
 - `GET /api/auth/me` — کاربر و فروشگاه جاری
+- `GET/POST /api/categories` — دسته‌بندی محصولات
+- `GET/POST /api/products`، `GET/PATCH/DELETE /api/products/[id]` — مدیریت محصولات
+- `POST /api/products/[id]/variants`، `PATCH /api/variants/[id]` — مدیریت واریانت‌ها
+- `POST /api/variants/[id]/adjust-stock`، `GET /api/variants/[id]/movements` — اصلاح موجودی و گردش انبار
+- `GET/POST /api/customers`، `GET/PATCH/DELETE /api/customers/[id]` — مدیریت مشتریان
+- `GET/POST /api/suppliers`، `GET/PATCH/DELETE /api/suppliers/[id]` — مدیریت تأمین‌کنندگان
+- `GET/POST /api/purchase-orders`، `GET /api/purchase-orders/[id]` — سفارش‌های خرید
+- `POST /api/purchase-orders/[id]/receive`، `POST /api/purchase-orders/[id]/cancel` — دریافت/لغو سفارش خرید
+
+### صفحات پنل فروشگاه
+
+- `/products` — محصولات، واریانت‌ها، ویژگی‌های پویا، اصلاح موجودی و گردش انبار
+- `/customers` — مشتریان و سابقه خرید
+- `/suppliers` — تأمین‌کنندگان و سفارش‌های خرید
 
 ## اسکریپت‌ها
 

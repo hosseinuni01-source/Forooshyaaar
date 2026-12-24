@@ -40,7 +40,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.replace("/");
+      router.replace("/products");
       router.refresh();
     } catch {
       setError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");

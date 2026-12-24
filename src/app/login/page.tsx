@@ -28,6 +28,7 @@ export default function LoginPage() {
 
       const data = (await response.json().catch(() => null)) as {
         error?: string;
+        user?: { role?: string };
       } | null;
 
       if (!response.ok) {
@@ -35,7 +36,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.replace("/");
+      router.replace(data?.user?.role === "SUPER_ADMIN" ? "/admin" : "/products");
       router.refresh();
     } catch {
       setError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");
