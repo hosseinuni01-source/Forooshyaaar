@@ -1,5 +1,8 @@
 # مدیرفروش (ModirForoosh)
 
+[![CI](https://github.com/hosseinuni01-source/Forooshyaaar/actions/workflows/ci.yml/badge.svg)](https://github.com/hosseinuni01-source/Forooshyaaar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 پلتفرم مدیریت یکپارچه فروش چندفروشگاهی (Modular Monolith) — Next.js App Router، TypeScript، Tailwind CSS، Prisma 7 و PostgreSQL.
 
 ## قابلیت‌های فعلی (فاز ۰ تا ۳)
@@ -90,5 +93,19 @@
 - `npm run dev` — اجرای محیط توسعه
 - `npm run lint` — بررسی ESLint
 - `npm run typecheck` — بررسی نوع‌ها با TypeScript
+- `npm test` — تست‌های واحد هسته دامنه (`node:test` از طریق tsx)
 - `npm run build` — ساخت نسخه تولید
 - `npm run db:seed` — اجرای seed تکرارپذیر
+
+## کیفیت کد و نسخه‌بندی
+
+- هر push و pull request در GitHub Actions با خط لوله [CI](.github/workflows/ci.yml)
+  بررسی می‌شود: lint، typecheck، تست‌های واحد، اعمال migration و seed روی یک
+  PostgreSQL 17 ایزوله و بیلد تولیدی.
+- منطق کسب‌وکار خالص در `src/lib/domain` قرار دارد و برای هر تابع آن تست واحد
+  کنار همان فایل نوشته می‌شود.
+- تغییرات نسخه‌ها در [CHANGELOG.md](CHANGELOG.md) ثبت و مطابق
+  [Semantic Versioning](https://semver.org/lang/fa/) برچسب (`git tag v1.0.0`)
+  می‌خورند.
+- برای قواعد مشارکت، ساختار لایه‌ها و فرآیند Pull Request
+  [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید.
